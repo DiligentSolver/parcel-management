@@ -8,25 +8,46 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "parcel_bookings")
 public class ParcelBooking {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-    private String receiverName;
-    private String receiverAddress;
-    private String receiverPin;
-    private String receiverMobile;
-    private int parcelWeightInGram;
-    private String parcelContentsDescription;
-    private String parcelDeliveryType;
-    private String parcelPackingPreference;
-    private LocalDateTime parcelPickupTime;
-    private LocalDateTime parcelDropoffTime;
-    private double parcelServiceCost;
+	@Column(unique = true)
+	private String bookingId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "customer_id")
-    private User customer;
+	private String receiverName;
+	private String receiverAddress;
+	private String receiverPin;
+	private String receiverMobile;
+	private int parcelWeightInGram;
+	private String parcelContentsDescription;
+	private String parcelDeliveryType;
+	private String parcelPackingPreference;
+	private LocalDateTime parcelPickupTime;
+	private LocalDateTime parcelDropoffTime;
+	private double parcelServiceCost;
+
+	@Enumerated(EnumType.STRING)
+	private BookingSource bookedBy;
+
+	@Enumerated(EnumType.STRING)
+	private ParcelStatus parcelStatus;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "booked_by_user_id")
+	private User bookedByUser;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "customer_id")
+	private User customer;
+
+	public enum BookingSource {
+		CUSTOMER, OFFICER
+	}
+
+	public enum ParcelStatus {
+		NEW, SCHEDULED, BOOKED, ASSIGNED, PICKED_UP, IN_TRANSIT, OUT_FOR_DELIVERY, DELIVERED, CANCELLED
+	}
 
 	public Long getId() {
 		return id;
@@ -34,6 +55,14 @@ public class ParcelBooking {
 
 	public void setId(Long id) {
 		this.id = id;
+	}
+
+	public String getBookingId() {
+		return bookingId;
+	}
+
+	public void setBookingId(String bookingId) {
+		this.bookingId = bookingId;
 	}
 
 	public String getReceiverName() {
@@ -122,6 +151,30 @@ public class ParcelBooking {
 
 	public void setParcelServiceCost(double parcelServiceCost) {
 		this.parcelServiceCost = parcelServiceCost;
+	}
+
+	public BookingSource getBookedBy() {
+		return bookedBy;
+	}
+
+	public void setBookedBy(BookingSource bookedBy) {
+		this.bookedBy = bookedBy;
+	}
+
+	public ParcelStatus getParcelStatus() {
+		return parcelStatus;
+	}
+
+	public void setParcelStatus(ParcelStatus parcelStatus) {
+		this.parcelStatus = parcelStatus;
+	}
+
+	public User getBookedByUser() {
+		return bookedByUser;
+	}
+
+	public void setBookedByUser(User bookedByUser) {
+		this.bookedByUser = bookedByUser;
 	}
 
 	public User getCustomer() {

@@ -1,14 +1,18 @@
 package com.tcs.parcel.repository;
 
+import com.tcs.parcel.entity.Role;
 import com.tcs.parcel.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmail(String email);
+
     Optional<User> findByCustomerId(String customerId);
 
-    Optional<User> findByEmail(String email);
+    List<User> findByRole(Role role);
 
     boolean existsByEmail(String email);
 
