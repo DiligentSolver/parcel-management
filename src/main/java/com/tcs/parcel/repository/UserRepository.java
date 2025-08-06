@@ -1,0 +1,16 @@
+package com.tcs.parcel.repository;
+
+import com.tcs.parcel.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByCustomerId(String customerId);
+
+    Optional<User> findByEmail(String email);
+
+    boolean existsByEmail(String email);
+
+    boolean existsByCustomerId(String customerId);
+}
